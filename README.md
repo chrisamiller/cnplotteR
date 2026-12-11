@@ -21,8 +21,7 @@ read-count windows), and draws any of these:
 | `R/plot.R` | ggplot2 plots: genome view, chromosome/region view, coverage tracks |
 | `R/pages.R` | `load_evidence()` and `build_pages()`: everything for one sample, used by the CLI |
 | `cnplot.R` | Command-line script |
-| `tests/` | testthat suite. `tests/testthat/fixtures/` holds small inputs, including real CNVkit chr17 excerpts |
-| `cn_segs.tsv` | Real example segments (log2 ratios, hg38) |
+| `tests/` | testthat suite. `tests/testthat/fixtures/` holds small inputs, including CNVkit chr17 excerpts and a genome-wide five-column segment file |
 
 ## Requirements
 
@@ -34,7 +33,7 @@ tests need `testthat` (3rd edition) and `withr`.
 
 ```sh
 ## genome-wide view of segments (format and log2-vs-CN are auto-detected)
-Rscript cnplot.R -s cn_segs.tsv -o genome.pdf --title "Sample 1"
+Rscript cnplot.R -s segments.tsv -o genome.pdf --title "Sample 1"
 
 ## CNVkit output: one page per chromosome, with the bins as points
 Rscript cnplot.R -s sample.cns -w sample.cnr --view chroms -o chroms.pdf
@@ -228,7 +227,7 @@ pages <- build_pages(ev, view = "both", title = "Sample 1")
 write_plots_pdf(pages, "sample.pdf")
 
 ## or build individual plots, which are ordinary ggplot objects
-segs <- read_segments("cn_segs.tsv", purity = 0.8)
+segs <- read_segments("segments.tsv", purity = 0.8)
 genome <- get_genome("hg38")
 p <- plot_genome(segs, genome, title = "Sample 1", ymax = 4)
 p + ggplot2::theme(text = ggplot2::element_text(size = 14))
@@ -272,12 +271,8 @@ The suite covers:
 - the command-line script end to end, on both the five-column and the CNVkit
   fixtures.
 
-## Notes on the example data
+## Performance
 
-`cn_segs.tsv` holds log2 ratios on hg38. Its chrY segments are around -12
-(no coverage), so by default chrY shows as a deep loss. With
-`--sample-sex female`, those rows are dropped.
-
-Performance: a whole-genome CNVkit `.cnr` with 1.4M bins renders all 24
+A whole-genome CNVkit `.cnr` with 1.4M bins renders all 24
 chromosome pages in about 9 seconds, giving a 6 MB PDF. Each page holds at
 most `--max-points` points.

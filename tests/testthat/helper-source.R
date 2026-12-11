@@ -9,8 +9,9 @@ fixture <- function(name) {
     return(test_path("fixtures", name))
 }
 
+## Three segments per chromosome (hg38, log2), enough for genome-wide pages
 example_segs_file <- function() {
-    return(test_path("..", "..", "cn_segs.tsv"))
+    return(fixture("genome_segs_log2.tsv"))
 }
 
 small_genome <- function() {

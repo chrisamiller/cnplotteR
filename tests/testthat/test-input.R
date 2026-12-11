@@ -48,7 +48,7 @@ test_that("read_segments reads CNVkit .cns files", {
 
 test_that("the example data is auto-detected as five-column log2", {
     segs <- read_segments(example_segs_file())
-    expect_equal(nrow(segs), 1077)
+    expect_equal(nrow(segs), 72)
     expect_equal(attr(segs, "value_type"), "log2")
 })
 

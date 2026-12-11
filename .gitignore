@@ -3,3 +3,5 @@ archive/
 *~
 .Rhistory
 /*.pdf
+/cn_segs.tsv
+.DS_Store
