@@ -1,4 +1,4 @@
-# cnplot
+# cnplotteR
 
 Copy-number plots in R with ggplot2. It reads segments (five-column or CNVkit
 `.cns`) and optional bin-level evidence (CNVkit `.cnr`, or tumor/normal
@@ -23,7 +23,6 @@ read-count windows), and draws any of these:
 | `cnplot.R` | Command-line script |
 | `tests/` | testthat suite. `tests/testthat/fixtures/` holds small inputs, including real CNVkit chr17 excerpts |
 | `cn_segs.tsv` | Real example segments (log2 ratios, hg38) |
-| `archive/` | Earlier base-graphics scripts (`cnplot_GMTfree.R`, `plotSegs.R`, `PlotSegments.R`), kept for reference |
 
 ## Requirements
 
