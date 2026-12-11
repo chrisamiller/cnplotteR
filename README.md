@@ -1,6 +1,6 @@
 # cnplotteR
 
-Copy-number plots in R with ggplot2. It reads segments (five-column or CNVkit
+Copy-number plots in R with ggplot2. Runs from within R or on the command line for integration with tools like CNVkit (Rscript +args). It reads segments (five-column or CNVkit
 `.cns`) and optional bin-level evidence (CNVkit `.cnr`, or tumor/normal
 read-count windows), and draws any of these:
 
